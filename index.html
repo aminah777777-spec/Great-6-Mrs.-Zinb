@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ICT Challenge | Grade 6</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap');
+:root{--navy:#24345b;--purple:#7656d8;--pink:#ff6fae;--cyan:#52c8e8;--yellow:#ffd45e;--green:#27b879;--red:#f16b75}
+*{box-sizing:border-box} body{margin:0;font-family:Nunito,Arial,sans-serif;background:linear-gradient(135deg,#e8f7ff,#f5edff 55%,#fff3f7);color:var(--navy);min-height:100vh}
+button,input{font:inherit}.wrap{max-width:920px;margin:auto;padding:22px 16px 50px}.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:18px}.brand{font-weight:900;font-size:22px;color:var(--purple)}.tag{background:#fff;padding:8px 14px;border-radius:30px;font-weight:800;box-shadow:0 5px 16px #28345b12}
+.panel{background:#ffffffed;border:3px solid white;border-radius:28px;padding:clamp(20px,4vw,38px);box-shadow:0 18px 50px #34416b18}
+h1{font-size:clamp(30px,5vw,48px);line-height:1.08;margin:8px 0 12px;font-weight:900}h2{margin:0 0 12px;font-size:28px}.sub{font-size:17px;line-height:1.6;color:#687391}.hero{text-align:center;padding:30px 10px}.mascot{font-size:76px;margin:4px}.namebox{max-width:470px;margin:24px auto 12px;text-align:left}.namebox label{font-weight:900;display:block;margin:0 0 8px}.namebox input{width:100%;padding:16px 18px;border:2px solid #d9d9f4;border-radius:15px;outline:none;font-size:18px}.namebox input:focus{border-color:var(--purple);box-shadow:0 0 0 4px #7656d822}
+.btn{border:0;border-radius:16px;padding:14px 24px;font-weight:900;cursor:pointer;background:var(--purple);color:white;box-shadow:0 7px 0 #5138a8;transition:.15s}.btn:hover{transform:translateY(-2px)}.btn:active{transform:translateY(3px);box-shadow:0 3px 0 #5138a8}.btn:disabled{opacity:.45;cursor:not-allowed}.secondary{background:#e9e5ff;color:var(--purple);box-shadow:none}
+.info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:20px 0}.info{background:#f4f2ff;border-radius:16px;padding:14px}.info b{display:block;font-size:20px;color:var(--purple)}.info small{color:#687391;font-weight:700}
+.hidden{display:none!important}.quiz-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:18px}.pill{padding:8px 13px;border-radius:30px;font-weight:900;background:#f0edff;color:var(--purple)}.progress{height:12px;background:#ececf7;border-radius:30px;overflow:hidden;margin:12px 0 24px}.bar{height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--purple),var(--pink));transition:width .3s}
+.lesson{font-size:13px;text-transform:uppercase;letter-spacing:1px;color:#8a72d9;font-weight:900;margin-bottom:8px}.qtext{font-size:clamp(21px,3vw,27px);font-weight:900;line-height:1.35;margin:8px 0 20px}.answers{display:grid;grid-template-columns:1fr 1fr;gap:12px}.answer{border:2px solid #e6e7f5;background:white;border-radius:17px;padding:16px;text-align:left;cursor:pointer;font-weight:800;color:var(--navy);min-height:65px;transition:.15s}.answer:hover:not(:disabled){border-color:var(--purple);background:#f7f4ff;transform:translateY(-2px)}.answer.correct{background:#dff9ed;border-color:var(--green);color:#126b48}.answer.wrong{background:#ffe5e8;border-color:var(--red);color:#a83242}.answer:disabled{cursor:default}
+.feedback{margin:18px 0 8px;padding:16px;border-radius:17px;font-weight:800;line-height:1.5}.feedback.good{background:#e0faed;color:#146b49}.feedback.bad{background:#fff0f1;color:#a83242}.face{font-size:32px;margin-right:8px;vertical-align:middle}.explain{display:block;font-weight:600;margin-top:5px}.nextrow{display:flex;justify-content:flex-end;margin-top:18px}
+.result{text-align:center}.certificate{max-width:650px;margin:22px auto;padding:28px;border:8px double #c6a8ff;border-radius:22px;background:linear-gradient(145deg,#fff,#fff9e8);position:relative}.certificate:before{content:"★  ★  ★";display:block;color:#e9b83e;font-size:25px;letter-spacing:8px}.student{font-size:34px;font-weight:900;color:var(--purple);margin:10px 0}.score{font-size:50px;font-weight:900;color:var(--green)}.result-details{display:grid;grid-template-columns:1fr 1fr;gap:10px;text-align:left;margin:20px 0}.detail{background:#f5f2ff;border-radius:13px;padding:12px}.detail small{display:block;color:#78809b;font-weight:700}.detail b{font-size:14px;overflow-wrap:anywhere}.actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:20px}.tiny{font-size:13px;color:#818aa5;margin-top:20px}
+@media(max-width:600px){.answers{grid-template-columns:1fr}.info-grid{grid-template-columns:1fr}.result-details{grid-template-columns:1fr}.top{align-items:flex-start}.brand{font-size:18px}}
+@media print{body{background:white}.top,.actions,.tiny{display:none!important}.wrap{padding:0}.panel{box-shadow:none;border:0}.certificate{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <div class="top"><div class="brand">🚀 ICT CHALLENGE</div><div class="tag">GRADE 6 • FIRST TERM</div></div>
+
+ <section id="welcome" class="panel hero">
+  <div class="mascot">🤖</div>
+  <div class="pill">READY, SET, THINK!</div>
+  <h1>Show What You Know!</h1>
+  <p class="sub">Welcome to your interactive ICT adventure. Answer the questions, collect points, and become an ICT star!</p>
+  <div class="info-grid">
+   <div class="info"><b>3 Lessons</b><small>Video Games • Digital Safety • HTML</small></div>
+   <div class="info"><b id="totalCount">60 Questions</b><small>One point for each question</small></div>
+   <div class="info"><b>⭐ Fun Quiz</b><small>Instant feedback & explanations</small></div>
+  </div>
+  <div class="namebox"><label for="studentName">Enter your full name to start:</label><input id="studentName" maxlength="60" placeholder="Type your name here..." autocomplete="name"></div>
+  <button class="btn" onclick="startQuiz()">START THE CHALLENGE ➜</button>
+  <p class="tiny">Please enter your name carefully. Your name will appear on your result card.</p>
+ </section>
+
+ <section id="quiz" class="panel hidden">
+  <div class="quiz-head"><div class="pill" id="studentPill">👩‍🎓 Student</div><div class="pill" id="scorePill">⭐ Score: 0</div><div class="pill" id="numberPill">Question 1 / 60</div></div>
+  <div class="progress"><div class="bar" id="progressBar"></div></div>
+  <div class="lesson" id="lessonLabel"></div>
+  <div class="qtext" id="questionText"></div>
+  <div class="answers" id="answers"></div>
+  <div id="feedback" class="feedback hidden" aria-live="polite"></div>
+  <div class="nextrow"><button id="nextBtn" class="btn" onclick="nextQuestion()" disabled>Next Question ➜</button></div>
+ </section>
+
+ <section id="results" class="panel result hidden">
+  <div class="mascot" id="resultEmoji">🏆</div><div class="pill">CHALLENGE COMPLETED!</div>
+  <h1>Well Done!</h1><p class="sub">You completed the ICT Challenge. Here is your achievement card.</p>
+  <div class="certificate">
+   <div style="font-weight:900;color:#9b7a35;letter-spacing:2px">ICT STAR CERTIFICATE</div>
+   <div style="font-size:18px;margin-top:12px">Proudly awarded to</div>
+   <div class="student" id="resultName"></div>
+   <div class="score" id="finalScore">0 / 60</div>
+   <div style="font-weight:900">POINTS</div>
+   <p id="message" style="font-size:18px;font-weight:800;color:#5b6480"></p>
+   <div class="result-details">
+    <div class="detail"><small>📅 Exam date</small><b id="examDate"></b></div>
+    <div class="detail"><small>⏱️ Start time</small><b id="startTime"></b></div>
+    <div class="detail"><small>🏁 Finish time</small><b id="endTime"></b></div>
+    <div class="detail"><small>⌛ Time spent</small><b id="duration"></b></div>
+    <div class="detail"><small>✅ Correct answers</small><b id="correctCount"></b></div>
+    <div class="detail"><small>❌ Incorrect answers</small><b id="wrongCount"></b></div>
+   </div>
+   <div style="font-size:14px;color:#a18a55;font-weight:900">KEEP LEARNING • KEEP SHINING!</div>
+  </div>
+  <div class="actions"><button class="btn" onclick="window.print()">🖨️ Print Result Card</button><button class="btn secondary" onclick="location.reload()">↻ Try Again</button></div>
+ </section>
+</div>
+<script>
+const questions = [
+/* LESSON 1: VIDEO GAMES */
+{l:"Lesson 1 • The World of Video Games",q:"Electronic games are mainly based on ______.",a:["toys","books","real playgrounds","virtual worlds"],c:3,e:"Electronic games are mainly based on virtual worlds."},
+{l:"Lesson 1 • The World of Video Games",q:"Playing electronic games too much can affect your ______.",a:["sleep","study","family time","all of them"],c:3,e:"Too much gaming can affect sleep, study, and family time."},
+{l:"Lesson 1 • The World of Video Games",q:"There are several disadvantages of electronic games, like ______.",a:["physical dangers","psychological dangers","security dangers","all of them"],c:3,e:"Electronic games may cause physical, psychological, and security dangers."},
+{l:"Lesson 1 • The World of Video Games",q:"Sitting in a wrong posture while gaming can cause ______.",a:["extra energy","back and neck pain","a better posture","longer sleep"],c:1,e:"A wrong sitting posture can cause back and neck pain."},
+{l:"Lesson 1 • The World of Video Games",q:"Focusing on a screen for a long time may result in ______.",a:["blurry vision","eye dryness","stronger memory","both A and B"],c:3,e:"Long screen time may cause eye dryness and blurry vision."},
+{l:"Lesson 1 • The World of Video Games",q:"Sharing your name and full address in a game is ______.",a:["helpful","dangerous","fun","normal"],c:1,e:"Sharing personal information online is dangerous."},
+{l:"Lesson 1 • The World of Video Games",q:"Which is a physical risk of electronic games?",a:["Eye dryness","Anxiety","Allowing strangers to access your name","Face recognition"],c:0,e:"Eye dryness is a physical risk."},
+{l:"Lesson 1 • The World of Video Games",q:"Clicking on unknown links from strangers may ______.",a:["install useful tools","spread viruses","improve the speed","give rewards"],c:1,e:"Unknown links may spread viruses or lead to unsafe websites."},
+{l:"Lesson 1 • The World of Video Games",q:"If gaming becomes more important than everything else, it can ______.",a:["create aggressive feelings","improve your sleep","enhance your studying","reduce stress"],c:0,e:"Excessive gaming may cause aggressive feelings."},
+{l:"Lesson 1 • The World of Video Games",q:"To avoid physical danger during gaming, you should ______.",a:["take breaks","move and exercise","play all night","both A and B"],c:3,e:"Take breaks and move or exercise regularly."},
+{l:"Lesson 1 • The World of Video Games",q:"Which action helps you avoid security risks?",a:["Sharing personal data","Ignoring privacy","Playing with friends","Clicking on all links"],c:1,e:"Respecting privacy and protecting personal data help avoid security risks."},
+{l:"Lesson 1 • The World of Video Games",q:"To reduce psychological risks, players should ______.",a:["play without limits","avoid their family","set a fixed play time","share personal information"],c:2,e:"Setting a fixed play time helps keep gaming balanced."},
+{l:"Lesson 1 • The World of Video Games",q:"Families can support safe gaming by ______.",a:["ignoring gaming","setting clear rules","buying all new games","all of them"],c:1,e:"Families can support safe gaming by setting clear rules."},
+{l:"Lesson 1 • The World of Video Games",q:"To avoid security dangers of electronic games, ______.",a:["set privacy settings","play with your friends","share personal information","both B and C"],c:0,e:"Set privacy settings to protect your information."},
+{l:"Lesson 1 • The World of Video Games",q:"One danger of electronic games is ______ because you may not be exercising.",a:["hacking","gaining weight","bullying","violence"],c:1,e:"Not exercising enough may lead to gaining weight."},
+{l:"Lesson 1 • The World of Video Games",q:"You should not share your ______ because others can access your address, email, and phone number.",a:["games","news","personal information","jokes"],c:2,e:"Keep personal information private."},
+{l:"Lesson 1 • True or False",q:"Chatting with strangers in games is always safe.",a:["True","False"],c:1,e:"False. Chatting with strangers online can be risky."},
+{l:"Lesson 1 • True or False",q:"Sharing your address and phone number online is risky.",a:["True","False"],c:0,e:"True. Never share private contact details with strangers."},
+{l:"Lesson 1 • True or False",q:"Setting privacy on online games helps protect players.",a:["True","False"],c:0,e:"True. Privacy settings help protect players."},
+{l:"Lesson 1 • True or False",q:"You should refuse the rules your parents set for playing games online.",a:["True","False"],c:1,e:"False. Follow your parents' safety rules."},
+{l:"Lesson 1 • True or False",q:"If someone bullies you in an online game, you should bully them back.",a:["True","False"],c:1,e:"False. Do not bully back. Tell a trusted adult."},
+{l:"Lesson 1 • True or False",q:"You should balance gaming with other hobbies.",a:["True","False"],c:0,e:"True. Balance gaming with study, exercise, and other hobbies."},
+{l:"Lesson 1 • True or False",q:"If you face risks in online games, consult your parents.",a:["True","False"],c:0,e:"True. Ask your parents or a trusted adult for help."},
+{l:"Lesson 1 • Complete the sentence",q:"__________ is one of the security dangers of electronic games.",a:["Eye dryness","Unknown links","Back problems","Aggressive feelings"],c:1,e:"Unknown links may lead to viruses or unsafe websites."},
+{l:"Lesson 1 • Complete the sentence",q:"Sitting for a long time in a wrong way while playing may cause ______.",a:["Back problems","Unknown links","Personal information","Aggressive feelings"],c:0,e:"A poor sitting posture may cause back problems."},
+{l:"Lesson 1 • Complete the sentence",q:"Electronic games can cause ______ and blurry vision.",a:["eye dryness","unknown links","personal information","aggressive feelings"],c:0,e:"Long screen time can cause eye dryness and blurry vision."},
+{l:"Lesson 1 • Complete the sentence",q:"When gaming becomes more important than anything else, it may cause ______ feelings.",a:["helpful","aggressive","safe","friendly"],c:1,e:"Excessive gaming may cause aggressive feelings."},
+{l:"Lesson 1 • Complete the sentence",q:"Do not share ______ such as your name, email, phone number, and address.",a:["personal information","eye dryness","back problems","unknown links"],c:0,e:"Keep personal information private."},
+
+/* LESSON 2: DIGITAL DATA */
+{l:"Lesson 2 • Protecting My Digital Data",q:"It is preferable for passwords to contain at least ______ characters.",a:["five","eight","three","four"],c:1,e:"A strong password should contain at least eight characters."},
+{l:"Lesson 2 • Protecting My Digital Data",q:"Which technology scans your face using your device's camera?",a:["OneDrive","Facial recognition","Fourth Drive","None of them"],c:1,e:"Facial recognition uses a camera to scan your face."},
+{l:"Lesson 2 • Protecting My Digital Data",q:"MFA requires at least ______ ways of identifying yourself.",a:["two","three","eight","four"],c:0,e:"Multi-factor authentication requires at least two ways to identify you."},
+{l:"Lesson 2 • Protecting My Digital Data",q:"A strong password should include ______.",a:["capital and small letters","numbers","symbols","all of them"],c:3,e:"A strong password combines letters, numbers, and symbols."},
+{l:"Lesson 2 • Protecting My Digital Data",q:"If you feel that your data on the Internet is at risk, you should ______.",a:["share all the data","report to the responsible authorities","tell unknown people","change the keyboard"],c:1,e:"Report the risk to the responsible authorities or a trusted adult."},
+{l:"Lesson 2 • Protecting My Digital Data",q:"One secure method to confirm your identity is ______.",a:["writing your school name","fingerprint authentication","typing your name","writing your date of birth"],c:1,e:"Fingerprint authentication confirms your identity using your fingerprint."},
+{l:"Lesson 2 • Protecting My Digital Data",q:"Sharing your password with friends is ______.",a:["safe","dangerous","secure","recommended"],c:1,e:"Never share your password, even with friends."},
+{l:"Lesson 2 • Protecting My Digital Data",q:"The software that scans your face using your device's camera is ______.",a:["fingerprint","the password","multi-factor authentication","facial recognition"],c:3,e:"Facial recognition scans your face using a camera."},
+{l:"Lesson 2 • Protecting My Digital Data",q:"Encryption programs are ______.",a:["used to play games","software to protect data","useless software","hardware devices"],c:1,e:"Encryption helps protect information by making it unreadable without the correct key."},
+{l:"Lesson 2 • Protecting My Digital Data",q:"Which method requires at least two ways of identifying yourself?",a:["Multi-factor authentication","Fingerprint authentication","Facial recognition","Full encryption"],c:0,e:"MFA uses at least two identification methods."},
+{l:"Lesson 2 • Protecting My Digital Data",q:"If your data is at risk, the first step is to ______.",a:["ignore it","inform your parents or a trusted person","delete everything","share it online"],c:1,e:"Tell your parents or a trusted person so they can help."},
+{l:"Lesson 2 • Protecting My Digital Data",q:"Passwords that are easy to guess include ______.",a:["numbers and symbols","random letters","names or birth dates","capital letters"],c:2,e:"Names and birth dates are easy for others to guess."},
+{l:"Lesson 2 • Protecting My Digital Data",q:"Fingerprint authentication usually scans your ______.",a:["eye","face","finger","palm"],c:2,e:"Fingerprint authentication scans your finger."},
+{l:"Lesson 2 • Protecting My Digital Data",q:"Which of the following is NOT a strong password?",a:["p@yRoblox4lhour","ElSayedSfadel_70","thanks$123","AlwaysSaythanks"],c:3,e:"A password should be difficult to guess; avoid common words or phrases."},
+{l:"Lesson 2 • Protecting My Digital Data",q:"Multi-factor authentication is mainly used to ______.",a:["design games","verify your identity","download apps","play videos"],c:1,e:"MFA adds identity checks to help protect your accounts."},
+{l:"Lesson 2 • True or False",q:"Passwords made of random letters, numbers, and symbols and at least eight characters long are more secure.",a:["True","False"],c:0,e:"True. A longer, less predictable password is stronger."},
+{l:"Lesson 2 • True or False",q:"If you have been exposed to data theft, you should report it.",a:["True","False"],c:0,e:"True. Report data theft to a trusted adult or responsible authority."},
+{l:"Lesson 2 • True or False",q:"MFA requires at least two ways of identifying yourself.",a:["True","False"],c:0,e:"True. MFA uses two or more verification methods."},
+{l:"Lesson 2 • True or False",q:"Sharing your password with a friend is safe.",a:["True","False"],c:1,e:"False. Keep your password private."},
+{l:"Lesson 2 • True or False",q:"Fingerprint authentication scans your face using your device's camera.",a:["True","False"],c:1,e:"False. Facial recognition scans your face; fingerprint authentication scans your finger."},
+{l:"Lesson 2 • True or False",q:"If your data is at risk, you should ignore the problem.",a:["True","False"],c:1,e:"False. Tell a parent or trusted person and report the risk."},
+{l:"Lesson 2 • True or False",q:"Multi-factor authentication increases the security of your data.",a:["True","False"],c:0,e:"True. MFA adds extra identity verification."},
+{l:"Lesson 2 • True or False",q:"It is preferable for a password to consist of numbers only.",a:["True","False"],c:1,e:"False. Use a mix of letters, numbers, and symbols."},
+{l:"Lesson 2 • True or False",q:"Protecting your devices is a personal responsibility.",a:["True","False"],c:0,e:"True. Everyone should take steps to protect their devices."},
+{l:"Lesson 2 • True or False",q:"Facial recognition and passwords are ways to protect your digital devices.",a:["True","False"],c:0,e:"True. They are methods used to protect access to devices."},
+
+/* LESSON 6: HTML */
+{l:"Lesson 6 • Introduction to HTML",q:"HTML stands for ______.",a:["Hyper Text Machine Language","Hyper Text Markup Language","High Tech Markup Language","Human Text Markup Language"],c:1,e:"HTML means Hyper Text Markup Language."},
+{l:"Lesson 6 • Introduction to HTML",q:"______ is the standard language used to create web pages.",a:["HTML","Heading","MS Windows","Android"],c:0,e:"HTML is used to create the structure of web pages."},
+{l:"Lesson 6 • Introduction to HTML",q:"The HTML language consists of a group of ______.",a:["applications","tags","servers","databases"],c:1,e:"HTML documents are built using tags."},
+{l:"Lesson 6 • Introduction to HTML",q:"The HTML language consists of three main parts, and there is a ______ at the beginning and the end.",a:["paragraph","word","drawing","tag"],c:3,e:"HTML uses tags to mark the beginning and end of elements."},
+{l:"Lesson 6 • Introduction to HTML",q:"To create a paragraph on a web page, use the ______ tag.",a:["<h1>","<i>","<font>","<p>"],c:3,e:"The <p> tag creates a paragraph."},
+{l:"Lesson 6 • Introduction to HTML",q:"The closing tag for creating a paragraph in HTML is ______.",a:["</p>","<p/>","</par>","</end p>"],c:0,e:"The closing paragraph tag is </p>."},
+{l:"Lesson 6 • Introduction to HTML",q:"HTML tags have ______ main parts.",a:["two","three","four","five"],c:1,e:"An HTML element commonly has an opening tag, content, and a closing tag."},
+{l:"Lesson 6 • Introduction to HTML",q:"The main tag that defines the start and end of the entire web page is ______.",a:["<head>","<body>","<h1>","<html>"],c:3,e:"The <html> element is the root of the HTML page."},
+{l:"Lesson 6 • Introduction to HTML",q:"Programmers use HTML to create ______.",a:["web pages","games","sources","databases"],c:0,e:"HTML is used to create web pages."},
+{l:"Lesson 6 • Introduction to HTML",q:"Information that does not appear to the user on the web page is included within the ______ tag.",a:["<body>","<head>","<p>","<i>"],c:1,e:"The <head> contains page information that is not displayed as page content."},
+{l:"Lesson 6 • Introduction to HTML",q:"The <h1>...</h1> tag refers to ______.",a:["creating a paragraph","the largest heading","the subheading","creating a link"],c:1,e:"The <h1> tag represents the largest or most important heading."},
+{l:"Lesson 6 • Introduction to HTML",q:"All content visible on the web page is placed inside the ______ tag.",a:["<title>","<html>","<body>","<head>"],c:2,e:"Visible page content is placed inside the <body> element."},
+{l:"Lesson 6 • Introduction to HTML",q:"To create the smallest subheading in HTML, use the ______ tag.",a:["<h1></h1>","<h6></h6>","<p></p>","<a></a>"],c:1,e:"<h6> is the smallest heading level."},
+{l:"Lesson 6 • Introduction to HTML",q:"To insert a picture or image onto a web page, use the ______ tag.",a:["<i>","<img>","<body>","<h1>"],c:1,e:"The <img> tag inserts an image."},
+{l:"Lesson 6 • Introduction to HTML",q:"An HTML file name should end with the extension ______.",a:[".txt",".doc",".html",".pdf"],c:2,e:"HTML files commonly use the .html extension."},
+{l:"Lesson 6 • Introduction to HTML",q:"HTML tags consist of an opening tag, a closing tag, and ______.",a:["the content","comments","attributes","none of them"],c:0,e:"An HTML element can contain content between its opening and closing tags."},
+{l:"Lesson 6 • Introduction to HTML",q:"Which tag is used to italicize text in HTML?",a:["<h></h>","<b></b>","<i></i>","<strong></strong>"],c:2,e:"The <i> tag displays text in italics."},
+{l:"Lesson 6 • Introduction to HTML",q:"To make text bold in a web page, use the ______ tag.",a:["<strong></strong>","<p></p>","<h6></h6>","<i></i>"],c:0,e:"The <strong> tag marks important text and is usually displayed in bold."},
+{l:"Lesson 6 • Introduction to HTML",q:"The HTML tag <h2>...</h2> refers to ______.",a:["a subheading","the smallest subheading","a large heading","a paragraph"],c:0,e:"<h2> is a second-level heading, or subheading."},
+{l:"Lesson 6 • Introduction to HTML",q:"Which tag is used to create the largest heading in HTML?",a:["<h6>","<h1>","<h2>","<i>"],c:1,e:"<h1> is the largest heading level."},
+{l:"Lesson 6 • Introduction to HTML",q:"The tag used for italic text in HTML is ______.",a:["<h1>","<em>","<i>","<a>"],c:2,e:"The <i> tag displays text in italics."},
+{l:"Lesson 6 • Introduction to HTML",q:"Which of these is NOT a correct matching HTML tag pair?",a:["<i> </i>","<o> </a>","<b> </b>","<h1> </h1>"],c:1,e:"Opening and closing tags should match. <o> and </a> do not match."},
+{l:"Lesson 6 • True or False",q:"The HTML language has an opening tag and a closing tag only.",a:["True","False"],c:1,e:"False. An HTML element can also contain content between its tags."},
+{l:"Lesson 6 • True or False",q:"HTML is used to create web pages.",a:["True","False"],c:0,e:"True. HTML structures web pages."},
+{l:"Lesson 6 • True or False",q:"The <i> tag is used to display text in italics.",a:["True","False"],c:0,e:"True. The <i> tag displays italic text."},
+{l:"Lesson 6 • True or False",q:"The <strong> tag is used to write bold text on a web page.",a:["True","False"],c:0,e:"True. Browsers usually display <strong> text in bold."},
+{l:"Lesson 6 • True or False",q:"HTML files are saved with the extension .doc.",a:["True","False"],c:1,e:"False. HTML files use the .html extension."},
+{l:"Lesson 6 • True or False",q:"The <html> tag defines the start and end of a web page.",a:["True","False"],c:0,e:"True. The <html> element wraps the whole HTML document."},
+{l:"Lesson 6 • True or False",q:"The <title> tag shows the page name in the browser tab.",a:["True","False"],c:0,e:"True. The title appears in the browser tab."},
+{l:"Lesson 6 • True or False",q:"The <a>...</a> tag is used to create a hyperlink.",a:["True","False"],c:0,e:"True. The <a> tag creates a link."},
+{l:"Lesson 6 • True or False",q:"The <h1> tag is used to create a paragraph.",a:["True","False"],c:1,e:"False. <h1> creates a heading; <p> creates a paragraph."},
+{l:"Lesson 6 • True or False",q:"Text inside the <body> tag is visible to the user.",a:["True","False"],c:0,e:"True. The body contains the visible page content."}
+];
+let index=0,score=0,correct=0,wrong=0,startedAt=null,finishedAt=null,student="";
+const $=id=>document.getElementById(id);
+$("totalCount").textContent=questions.length+" Questions";
+function startQuiz(){
+ student=$("studentName").value.trim();
+ if(!student){$("studentName").focus();$("studentName").style.borderColor="#f16b75";return}
+ startedAt=new Date();index=0;score=0;correct=0;wrong=0;
+ $("welcome").classList.add("hidden");$("quiz").classList.remove("hidden");
+ $("studentPill").textContent="👩‍🎓 "+student;renderQuestion();
+}
+function renderQuestion(){
+ const q=questions[index];$("lessonLabel").textContent=q.l;
+ $("questionText").textContent=q.q;$("numberPill").textContent=`Question ${index+1} / ${questions.length}`;
+ $("scorePill").textContent="⭐ Score: "+score;$("progressBar").style.width=(index/questions.length*100)+"%";
+ $("feedback").className="feedback hidden";$("feedback").innerHTML="";$("nextBtn").disabled=true;
+ const box=$("answers");box.innerHTML="";
+ q.a.forEach((answer,i)=>{let b=document.createElement("button");b.className="answer";b.textContent=String.fromCharCode(65+i)+". "+answer;b.onclick=()=>chooseAnswer(i);box.appendChild(b)});
+}
+function chooseAnswer(choice){
+ const q=questions[index],buttons=[...$("answers").children],right=choice===q.c;
+ buttons.forEach((b,i)=>{b.disabled=true;if(i===q.c)b.classList.add("correct");if(i===choice&&!right)b.classList.add("wrong")});
+ const f=$("feedback");f.classList.remove("hidden");f.className="feedback "+(right?"good":"bad");
+ if(right){score++;correct++;f.innerHTML='<span class="face">🎉👏</span> Excellent! Correct answer!<span class="explain">'+q.e+'</span>';playApplause()}
+ else{wrong++;f.innerHTML='<span class="face">😢</span> Not quite! Let’s learn from it.<span class="explain"><b>Correct answer:</b> '+escapeHtml(q.a[q.c])+'<br>'+escapeHtml(q.e)+'</span>';playSad()}
+ $("scorePill").textContent="⭐ Score: "+score;$("nextBtn").disabled=false;
+ $("nextBtn").textContent=index===questions.length-1?"See My Result 🏆":"Next Question ➜";
+}
+function nextQuestion(){if(index<questions.length-1){index++;renderQuestion()}else{finishQuiz()}}
+function finishQuiz(){
+ finishedAt=new Date();$("quiz").classList.add("hidden");$("results").classList.remove("hidden");
+ const pct=Math.round(score/questions.length*100);
+ $("resultName").textContent=student;$("finalScore").textContent=score+" / "+questions.length;
+ $("resultEmoji").textContent=pct>=85?"🏆":pct>=60?"🌟":"💪";
+ $("message").textContent=pct>=90?"Outstanding! You are an ICT superstar!":pct>=75?"Great work! Keep learning and shining!":pct>=50?"Good effort! Practice makes progress!":"Keep trying! Every expert was once a beginner!";
+ $("examDate").textContent=formatDate(startedAt);$("startTime").textContent=formatTime(startedAt);$("endTime").textContent=formatTime(finishedAt);
+ $("duration").textContent=formatDuration(finishedAt-startedAt);$("correctCount").textContent=correct;$("wrongCount").textContent=wrong;
+}
+function formatDate(d){return d.toLocaleDateString("en-GB",{day:"2-digit",month:"long",year:"numeric"})}
+function formatTime(d){return d.toLocaleTimeString("en-US",{hour:"2-digit",minute:"2-digit",second:"2-digit"})}
+function formatDuration(ms){let s=Math.floor(ms/1000),m=Math.floor(s/60);s%=60;return (m?m+" min ":"")+s+" sec"}
+function escapeHtml(s){return s.replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;")}
+function playApplause(){
+ try{const ctx=new (window.AudioContext||window.webkitAudioContext)();let now=ctx.currentTime;
+ for(let i=0;i<14;i++){let o=ctx.createOscillator(),g=ctx.createGain();o.type="triangle";o.frequency.value=900+Math.random()*1200;g.gain.setValueAtTime(.0001,now+i*.055);g.gain.exponentialRampToValueAtTime(.12,now+i*.055+.008);g.gain.exponentialRampToValueAtTime(.0001,now+i*.055+.045);o.connect(g);g.connect(ctx.destination);o.start(now+i*.055);o.stop(now+i*.055+.05)}
+ setTimeout(()=>ctx.close(),1200)}catch(e){}
+}
+function playSad(){
+ try{const ctx=new (window.AudioContext||window.webkitAudioContext)(),o=ctx.createOscillator(),g=ctx.createGain();o.type="sine";o.frequency.setValueAtTime(420,ctx.currentTime);o.frequency.linearRampToValueAtTime(230,ctx.currentTime+.35);g.gain.setValueAtTime(.13,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.42);o.connect(g);g.connect(ctx.destination);o.start();o.stop(ctx.currentTime+.43);setTimeout(()=>ctx.close(),600)}catch(e){}
+}
+$("studentName").addEventListener("keydown",e=>{if(e.key==="Enter")startQuiz()});
+</script>
+</body>
+</html>
